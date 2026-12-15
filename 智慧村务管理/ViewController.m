@@ -21,8 +21,8 @@
     NSString *storeShim = @"(function(){"
         "window.NativeStore={"
         "readAll:function(t){try{window.webkit.messageHandlers.iosBridge.postMessage({type:'storeRead',cb:t})}catch(e){window.__storeFire&&window.__storeFire(t,'')}},"
-        "writeAll:function(d,t){try{window.webkit.messageHandlers.iosBridge.postMessage({type:'storeWrite',data:d,cb:t})}catch(e){window.__storeFire&&window.__storeFire(t,false)}},"+
-        "readChunks:function(t){try{window.webkit.messageHandlers.iosBridge.postMessage({type:'storeReadChunks',cb:t})}catch(e){window.__storeFire&&window.__storeFire(t,'')}},"+
+        "writeAll:function(d,t){try{window.webkit.messageHandlers.iosBridge.postMessage({type:'storeWrite',data:d,cb:t})}catch(e){window.__storeFire&&window.__storeFire(t,false)}},"
+        "readChunks:function(t){try{window.webkit.messageHandlers.iosBridge.postMessage({type:'storeReadChunks',cb:t})}catch(e){window.__storeFire&&window.__storeFire(t,'')}},"
         "writeChunks:function(d,t){try{window.webkit.messageHandlers.iosBridge.postMessage({type:'storeWriteChunks',data:d,cb:t})}catch(e){window.__storeFire&&window.__storeFire(t,false)}}};"
         "})();";
     WKUserScript *storeScript = [[WKUserScript alloc] initWithSource:storeShim injectionTime:WKUserScriptInjectionTimeAtDocumentStart forMainFrameOnly:YES];
@@ -57,8 +57,8 @@
         "window.NativeCamera={takePhoto:function(){try{window.webkit.messageHandlers.iosBridge.postMessage({type:'cameraTake'})}catch(e){window.onNativePhotoError&&window.onNativePhotoError('相机启动失败')}}};"
         "window.NativeDial={dial:function(n){try{window.webkit.messageHandlers.iosBridge.postMessage({type:'dial',number:n||''})}catch(e){}}};"
         "window.NativeStore={readAll:function(t){try{window.webkit.messageHandlers.iosBridge.postMessage({type:'storeRead',cb:t})}catch(e){window.__storeFire&&window.__storeFire(t,'')}},"
-        "writeAll:function(d,t){try{window.webkit.messageHandlers.iosBridge.postMessage({type:'storeWrite',data:d,cb:t})}catch(e){window.__storeFire&&window.__storeFire(t,false)}},"+
-        "readChunks:function(t){try{window.webkit.messageHandlers.iosBridge.postMessage({type:'storeReadChunks',cb:t})}catch(e){window.__storeFire&&window.__storeFire(t,'')}},"+
+        "writeAll:function(d,t){try{window.webkit.messageHandlers.iosBridge.postMessage({type:'storeWrite',data:d,cb:t})}catch(e){window.__storeFire&&window.__storeFire(t,false)}},"
+        "readChunks:function(t){try{window.webkit.messageHandlers.iosBridge.postMessage({type:'storeReadChunks',cb:t})}catch(e){window.__storeFire&&window.__storeFire(t,'')}},"
         "writeChunks:function(d,t){try{window.webkit.messageHandlers.iosBridge.postMessage({type:'storeWriteChunks',data:d,cb:t})}catch(e){window.__storeFire&&window.__storeFire(t,false)}}};"
         "window.NativeLocation={getLocation:function(){try{window.webkit.messageHandlers.iosBridge.postMessage({type:'locationGet'})}catch(e){window.onNativeLocation&&window.onNativeLocation('{}')}}};"
         "})();";
